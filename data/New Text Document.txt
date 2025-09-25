@@ -1,0 +1,22 @@
+{
+  "stations": [
+    {
+      "name": "Pune",
+      "coordinates": { "lat": 18.5204, "lng": 73.8567 },
+      "dispatch_time": "2025-04-06 17:00:00",
+      "driver_contact": "Driver A: 9876543210"
+    },
+    {
+      "name": "Sangli",
+      "coordinates": { "lat": 16.8524, "lng": 74.5815 },
+      "dispatch_time": "2025-04-06 17:00:00",
+      "driver_contact": "Driver B: 9123456789"
+    },
+    {
+      "name": "Jaysingpur",
+      "coordinates": { "lat": 16.7766, "lng": 74.5561 },
+      "dispatch_time": "2025-04-06 18:00:00",
+      "driver_contact": "Driver C: 9012345678"
+    }
+  ]
+}

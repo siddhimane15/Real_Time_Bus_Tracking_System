@@ -1,0 +1,10 @@
+{
+  "stations": [
+    { "name": "Pune", "coordinates": { "lat": 18.5204, "lng": 73.8567 } },
+    { "name": "Satara", "coordinates": { "lat": 17.6800, "lng": 74.0000 } },
+    { "name": "Karad", "coordinates": { "lat": 17.2892, "lng": 74.1812 } },
+    { "name": "Sangli", "coordinates": { "lat": 16.8524, "lng": 74.5815 } },
+    { "name": "Jaysingpur", "coordinates": { "lat": 16.7765, "lng": 74.5562 } },
+    { "name": "Kolhapur", "coordinates": { "lat": 16.7050, "lng": 74.2433 } }
+  ]
+}

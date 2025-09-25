@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background: black;
+        }
+
+        #splash-container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #intro-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <div id="splash-container">
+        <video id="intro-video" autoplay muted playsinline>
+            <source src="{{ url_for('static', filename='intro.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        const video = document.getElementById("intro-video");
+
+        video.addEventListener("ended", () => {
+            window.location.href = "/login";
+        });
+
+        // Backup redirect after 6 seconds
+        setTimeout(() => {
+            window.location.href = "/login";
+        }, 6000);
+    </script>
+</body>
+</html>

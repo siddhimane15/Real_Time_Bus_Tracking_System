@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Real-Time Bus Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 30px;
+    }
+
+    #map {
+      height: 400px;
+      width: 100%;
+      margin-top: 30px;
+      border-radius: 10px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+
+  <!-- ✅ Add Google Maps JS API -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBl-iQpn5pS8GKZdiTQ8RsplJ2KaZxeTtU&callback=initMap" async defer></script>
+</head>
+<body>
+
+<div class="container bg-white p-4 rounded shadow">
+  <div class="header mb-4">
+    <h3>🚌 Welcome, {{ username }}!</h3>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">Logout</a>
+  </div>
+
+  <form id="trackForm" class="row g-3">
+    <div class="col-md-4">
+      <label for="route" class="form-label">Select Bus:</label>
+      <select id="route" name="route" class="form-select">
+        {% for bus in buses %}
+          <option value="{{ bus.id }}">{{ bus.bus_number }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label for="from_station" class="form-label">From Station:</label>
+      <select id="from_station" name="from_station" class="form-select">
+        {% for station in stations %}
+          <option value="{{ station }}">{{ station }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label for="to_station" class="form-label">To Station:</label>
+      <select id="to_station" name="to_station" class="form-select">
+        {% for station in stations %}
+          <option value="{{ station }}">{{ station }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-12 text-end">
+      <button type="submit" class="btn btn-primary mt-2">Track</button>
+    </div>
+  </form>
+
+  <div id="output" class="mt-4">
+    <h5>Status:</h5>
+    <p id="eta">ETA: --</p>
+    <p id="bus_location">Bus Location: --</p>
+    <p id="start_time">Dispatch & Arrival: --</p>
+    <p id="driver_contact">Driver Contact: --</p>
+  </div>
+
+  <div id="map"></div>
+</div>
+
+<script>
+  let map;
+  let busMarker;
+
+  function initMap() {
+    // Initial location
+    const defaultLatLng = { lat: 17.0, lng: 74.5 };
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: defaultLatLng,
+      zoom: 8
+    });
+
+    // Create initial marker
+    busMarker = new google.maps.Marker({
+      position: defaultLatLng,
+      map: map,
+      title: "Bus Location",
+      icon: "https://maps.google.com/mapfiles/ms/icons/bus.png"
+    });
+  }
+
+  document.getElementById("trackForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const data = {
+      bus_id: document.getElementById("route").value,
+      from_station: document.getElementById("from_station").value,
+      to_station: document.getElementById("to_station").value
+    };
+
+    const response = await fetch("/get_eta", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    document.getElementById("eta").innerText = `ETA: ${result.eta_minutes}`;
+    document.getElementById("bus_location").innerText = `Lat: ${result.current_location.lat}, Lng: ${result.current_location.lng}`;
+    document.getElementById("start_time").innerText = `Dispatch: ${result.dispatch_time}, Arrival: ${result.arrival_time}`;
+    document.getElementById("driver_contact").innerText = `Driver: ${result.driver_contact}`;
+
+    const newLatLng = {
+      lat: result.current_location.lat,
+      lng: result.current_location.lng
+    };
+
+    map.setCenter(newLatLng);
+    map.setZoom(13);
+    busMarker.setPosition(newLatLng);
+    busMarker.setTitle(`🚌 ${result.bus_number}`);
+  });
+</script>
+
+</body>
+</html>
